@@ -17,6 +17,7 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 280, "entry must be 1-280 characters"
     assert ENTRY.count("1.") == 1 and ENTRY.count("2.") == 1
     assert ENTRY.count("3.") == 1, "entry must have exactly three steps"
+    assert ENTRY.index("1.") < ENTRY.index("2.") < ENTRY.index("3.")
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     output_path = Path(output_dir) / "entry.txt"
